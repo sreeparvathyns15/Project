@@ -1,0 +1,22 @@
+<div class="search-container">
+    <h2>Our Complete Food Menu</h2>
+    <input type="text" class="search-bar" placeholder="Type Biriyani, Mandhi, Shawarma, Burger, Momos..." ng-model="searchQuery">
+</div>
+
+<div class="menu-grid">
+    <div class="menu-card" ng-repeat="item in foodItems | filter:searchQuery">
+        <img ng-src="{{item.img}}" alt="{{item.name}}">
+        <div class="menu-info">
+            <h3>{{item.name}}</h3>
+            <div class="rating">{{item.rating}}</div>
+            <div class="price-row">
+                <span class="price">₹{{item.price}}</span>
+                <a href="#!/contact" class="btn-order">Order Now</a>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="no-results" ng-show="(foodItems | filter:searchQuery).length == 0">
+    <p>No dishes found matching "{{searchQuery}}". Look for something else delicious!</p>
+</div>

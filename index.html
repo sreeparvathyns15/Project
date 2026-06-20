@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en" ng-app="velvetApronApp">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Craving Station | Fast Casual Dining</title>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular.min.js"></script>
+    <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.8.2/angular-route.min.js"></script>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js"></script>
+</head>
+<body ng-controller="MainController">
+
+    <header>
+        <div class="logo">The Craving <span>Station</span></div>
+        <nav>
+            <a href="#!/home">Home</a>
+            <a href="#!/menu">Food Menu</a>
+            <a href="#!/contact">Order Food (Contact)</a>
+        </nav>
+    </header>
+
+    <div class="main-content">
+        <div ng-view></div>
+    </div>
+
+    <footer>
+        &copy; 2026 The Craving Station. All Rights Reserved. Crafted with AngularJS.
+    </footer>
+
+</body>
+</html>

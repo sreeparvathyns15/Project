@@ -1,0 +1,39 @@
+<div class="form-container">
+    <h2>Set Up Delivery Details</h2>
+    
+    <div class="success-msg" ng-if="orderSubmitted">
+        🎉 Awesome choice! Your order has been placed. Sit back while we prep!
+    </div>
+
+    <form name="orderForm" ng-submit="submitOrder()" novalidate>
+        <div class="form-group">
+            <label>Full Name</label>
+            <input type="text" name="name" class="form-control" ng-model="customerName" required>
+            <span style="color:red;" ng-show="orderForm.name.$touched && orderForm.name.$error.required">Name is required.</span>
+        </div>
+        
+        <div class="form-group">
+            <label>Delivery Address</label>
+            <input type="text" name="address" class="form-control" ng-model="customerAddress" required>
+            <span style="color:red;" ng-show="orderForm.address.$touched && orderForm.address.$error.required">Address is required.</span>
+        </div>
+
+        <div class="form-group">
+            <label>Select Your Dish</label>
+            <select name="dishChoice" class="form-control" ng-model="selectedDish" required>
+                <option value="">-- Select Your Craving --</option>
+                <option value="Biriyani">Thalassery Chicken Biriyani</option>
+                <option value="Mandhi">Arabian Chicken Mandhi</option>
+                <option value="Shawarma">Rumali Shawarma Roll</option>
+                <option value="Burger">Crispy Chicken Crunchy Burger</option>
+                <option value="Sandwich">Club Sandwich with Fries</option>
+                <option value="VegMomo">Steamed Veg Momos</option>
+                <option value="ChicMomo">Classic Chicken Momos</option>
+                <option value="FriedMomo">Schezwan Fried Momos</option>
+            </select>
+            <span style="color:red;" ng-show="orderForm.dishChoice.$touched && orderForm.dishChoice.$error.required">Please choose an item.</span>
+        </div>
+
+        <button type="submit" class="btn-submit" ng-disabled="orderForm.$invalid">Dispatch Order</button>
+    </form>
+</div>
